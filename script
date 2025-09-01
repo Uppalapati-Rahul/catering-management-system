@@ -1,0 +1,49 @@
+// Page Navigation
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+  document.getElementById(pageId).style.display = 'block';
+}
+
+// Menu Data
+const menuItems = [
+  { name: "Paneer Tikka", type: "Veg" },
+  { name: "Chicken Curry", type: "Non-Veg" },
+  { name: "Vegan Salad", type: "Special" },
+  { name: "Mushroom Soup", type: "Veg" },
+  { name: "Fish Grill", type: "Non-Veg" },
+  { name: "Quinoa Bowl", type: "Special" }
+];
+const categories = ["All", "Veg", "Non-Veg", "Special"];
+
+// Render Menu Filter Buttons
+const filterDiv = document.getElementById('filter-buttons');
+categories.forEach(cat => {
+  const btn = document.createElement('button');
+  btn.textContent = cat;
+  btn.onclick = () => renderMenu(cat);
+  filterDiv.appendChild(btn);
+});
+
+// Render Menu List
+function renderMenu(filter) {
+  const list = document.getElementById('menu-list');
+  list.innerHTML = "";
+  let filtered = filter === "All" ? menuItems : menuItems.filter(i => i.type === filter);
+  filtered.forEach(item => {
+    let li = document.createElement('li');
+    li.textContent = `${item.name} (${item.type})`;
+    list.appendChild(li);
+  });
+}
+// Show full menu at startup for menu page
+renderMenu("All");
+
+// Reservation form
+document.getElementById('reservationForm').onsubmit = function(e) {
+  e.preventDefault();
+  document.getElementById('reserve-status').textContent = 'Reservation confirmed!';
+  this.reset();
+};
+
+// Optional: Show home by default on page load
+showPage('home');

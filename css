@@ -1,0 +1,45 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 12px;
+  background: #faf7f4;
+  color: #333;
+}
+nav {
+  margin-bottom: 16px;
+}
+nav a {
+  margin-right: 12px;
+  text-decoration: none;
+  color: #bf360c;
+  font-weight: bold;
+}
+
+@media(max-width: 600px) {
+  nav { display: flex; flex-direction: column; }
+  nav a { margin-bottom: 10px; }
+}
+
+.page {
+  margin-top: 24px;
+}
+
+button, input[type="text"], input[type="date"], input[type="number"] {
+  margin: 8px 4px 8px 0;
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid #bf360c;
+}
+
+button {
+  background-color: #bf360c;
+  color: #fff;
+  cursor: pointer;
+  border: none;
+}
+button:hover {
+  background: #f7955e;
+  color: #fff;
+}
+ul {
+  padding-left: 20px;
+}

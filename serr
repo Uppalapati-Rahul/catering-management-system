@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Restaurant Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav>
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('about')">About Us</a>
+    <a href="#" onclick="showPage('menu')">Menu</a>
+    <a href="#" onclick="showPage('reservation')">Reservation</a>
+  </nav>
+
+  <div id="home" class="page">
+    <h1>Welcome to Foodie's Paradise</h1>
+    <p>Discover our flavors. Reserve your table now!</p>
+  </div>
+  <div id="about" class="page" style="display:none">
+    <h2>About Us</h2>
+    <p>
+      We are passionate about great food and memorable dining experiences.
+    </p>
+  </div>
+  <div id="menu" class="page" style="display:none">
+    <h2>Menu</h2>
+    <div id="filter-buttons"></div>
+    <ul id="menu-list"></ul>
+  </div>
+  <div id="reservation" class="page" style="display:none">
+    <h2>Make a Reservation</h2>
+    <form id="reservationForm">
+      <input type="text" placeholder="Name" required /><br />
+      <input type="date" required /><br />
+      <input type="number" placeholder="Number of Guests" min="1" required /><br />
+      <button type="submit">Reserve</button>
+    </form>
+    <div id="reserve-status"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
